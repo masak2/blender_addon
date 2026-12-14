@@ -22,7 +22,8 @@ def SafeSelectAndExportSonia(anim_name_key):
 
 def SafeSelectAndExportSoniaTitty(anim_name_key):
     SafeSelectAndExport("CGIR00110_Sonia_rig","ArmatureCGIR00110","CGIR00110", anim_name_key)
-
+def SafeSelectAndExportLily(anim_name_key):
+    SafeSelectAndExport("CGIR00200_Lily_rig","ArmatureCGIR00200","CGIR00200", anim_name_key)
 
 
 def SafeSelectAndExportSyota(anim_name_key):
@@ -33,6 +34,10 @@ def SafeSelectAndExportDQN(anim_name_key):
     SafeSelectAndExport("CMAN00300_DQN_rig","ArmatureCMAN00300","CMAN00300", anim_name_key)
 def SafeSelectAndExportSlime(anim_name_key):
     SafeSelectAndExport("CMAN00400_Slime_rig","ArmatureCMAN00400","CMAN00400", anim_name_key)
+def SafeSelectAndExportPitfall(anim_name_key):
+    SafeSelectAndExport("CMAN00500_Pitfall_rig","ArmatureCMAN00500","CMAN00500", anim_name_key)
+def SafeSelectAndExportTentacle(anim_name_key):
+    SafeSelectAndExport("CMAN00550_Tentacle_rig","ArmatureCMAN00550","CMAN00550", anim_name_key)
 
 def SafeSelectAndExportSyotaSonia(anim_name_keyHero,anim_name_keyAyaka):
     mute_tracks_without("CMAN00100_Yuta_rig", anim_name_keyHero)
@@ -57,6 +62,18 @@ def SafeSelectAndExportSlimeSonia(anim_name_keyHero,anim_name_keyAyaka):
     mute_tracks_without("CGIR00100_Sonia_rig", anim_name_keyAyaka)
     SafeSelectAndExportSlime(anim_name_keyHero)
     SafeSelectAndExportSonia( anim_name_keyAyaka)
+
+def SafeSelectAndExportPitfallSonia(anim_name_keyHero,anim_name_keyAyaka):
+    mute_tracks_without("CMAN00500_Pitfall_rig", anim_name_keyHero)
+    mute_tracks_without("CGIR00100_Sonia_rig", anim_name_keyAyaka)
+    SafeSelectAndExportPitfall(anim_name_keyHero)
+    SafeSelectAndExportSonia( anim_name_keyAyaka)
+
+def SafeSelectAndExportTentacleLily(anim_name_keyHero,anim_name_keyAyaka):
+    mute_tracks_without("CMAN00550_Tentacle_rig", anim_name_keyHero)
+    mute_tracks_without("CGIR00200_Lily_rig", anim_name_keyAyaka)
+    SafeSelectAndExportTentacle(anim_name_keyHero)
+    SafeSelectAndExportLily( anim_name_keyAyaka)
 
 def mute_tracks_without(rig_name, track_name):
     obj = bpy.data.objects.get(rig_name)
