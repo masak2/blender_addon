@@ -14,7 +14,10 @@ def SafeSelectAndExport(rig_object_name, rig_name, filepath_key, anim_name_key):
     convert_axis = True
     if filepath_key == "CMAN00400":
         convert_axis = False
-    export_arp(filepath, rig_name, anim_name_key, convert_axis)
+    arp_export_rig_type = 'HUMANOID'
+    if filepath_key == "CMAN00500" or filepath_key == "CMAN00550":
+        arp_export_rig_type = 'UNIVERSAL'
+    export_arp(filepath, rig_name, anim_name_key, convert_axis,arp_export_rig_type)
 
 
 def SafeSelectAndExportSonia(anim_name_key):
@@ -100,11 +103,11 @@ def select_and(objname):
     bpy.context.view_layer.objects.active = obj
 
 
-def export_arp(file_output, rig_name, anim_name_key, convert_axis):
+def export_arp(file_output, rig_name, anim_name_key, convert_axis, arp_export_rig_type):
     # set the file path output here
     # set some settings...
     scn = bpy.context.scene
-    scn.arp_export_rig_type = 'HUMANOID'
+    scn.arp_export_rig_type = arp_export_rig_type
     scn.arp_ge_sel_only = True
     # types: 'humanoid', 'mped'
     scn.arp_engine_type = 'UNITY'
@@ -117,6 +120,7 @@ def export_arp(file_output, rig_name, anim_name_key, convert_axis):
     #scn.arp_only_containing = True
     scn.arp_export_name_string = anim_name_key# CGIR00100
     scn.arp_init_fbx_rot = convert_axis
+    scn.arp_export_tex = False
     
     # bpy.context.scene.arp_keep_bend_bones = True
 # bpy.context.scene.arp_units_x100 = True
