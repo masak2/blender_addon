@@ -33,8 +33,8 @@ def SafeSelectAndExportSyota(anim_name_key):
     SafeSelectAndExport("CMAN00100_Yuta_rig","ArmatureCMAN00100","CMAN00100", anim_name_key)
 def SafeSelectAndExportBadGuy(anim_name_key):
     SafeSelectAndExport("CMAN00200_BadGuy_rig","ArmatureCMAN00200","CMAN00200", anim_name_key)
-def SafeSelectAndExportDQN(anim_name_key):
-    SafeSelectAndExport("CMAN00300_DQN_rig","ArmatureCMAN00300","CMAN00300", anim_name_key)
+def SafeSelectAndExportFat(anim_name_key):
+    SafeSelectAndExport("CMAN00300_Fat_rig","ArmatureCMAN00300","CMAN00300", anim_name_key)
 def SafeSelectAndExportSlime(anim_name_key):
     SafeSelectAndExport("CMAN00400_Slime_rig","ArmatureCMAN00400","CMAN00400", anim_name_key)
 def SafeSelectAndExportPitfall(anim_name_key):
@@ -54,10 +54,10 @@ def SafeSelectAndExportBadGuySonia(anim_name_keyHero,anim_name_keyAyaka):
     SafeSelectAndExportBadGuy(anim_name_keyHero)
     SafeSelectAndExportSonia( anim_name_keyAyaka)
 
-def SafeSelectAndExportDQNSonia(anim_name_keyHero,anim_name_keyAyaka):
-    mute_tracks_without("CMAN00300_DQN_rig", anim_name_keyHero)
+def SafeSelectAndExportFatSonia(anim_name_keyHero,anim_name_keyAyaka):
+    mute_tracks_without("CMAN00300_Fat_rig", anim_name_keyHero)
     mute_tracks_without("CGIR00100_Sonia_rig", anim_name_keyAyaka)
-    SafeSelectAndExportDQN(anim_name_keyHero)
+    SafeSelectAndExportFat(anim_name_keyHero)
     SafeSelectAndExportSonia( anim_name_keyAyaka)
 
 def SafeSelectAndExportSlimeSonia(anim_name_keyHero,anim_name_keyAyaka):
